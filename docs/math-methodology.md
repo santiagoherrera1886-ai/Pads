@@ -20,10 +20,10 @@ La relación `6,75 M / 30 M = 22,5%` es una identidad aritmética del escenario,
 
 ## 2. Universo de producto (fijo en UI)
 
-- Pads normales: compradores actuales supuestos **2.100.000** + nuevos **2.400.000** = **4.500.000**.
-- Pads Control Poros: actuales supuestos **600.000** + nuevos **1.900.000** = **2.500.000**.
-- Intersección supuesta: `O = 0,10 × min(4.500.000, 2.500.000) = 250.000`.
-- Universo conjunto deduplicado: `U = 4.500.000 + 2.500.000 − 250.000 = 6.750.000`, menor que el techo de **7 millones**.
+- Pads normales: compradores actuales supuestos **2.100.000** + nuevos **900.000** = **3.000.000**.
+- Pads Control Poros: actuales supuestos **600.000** + nuevos **3.450.000** = **4.050.000**.
+- Intersección supuesta: `O = 0,10 × min(3.000.000, 4.050.000) = 300.000`.
+- Universo conjunto deduplicado: `U = 3.000.000 + 4.050.000 − 300.000 = 6.750.000`, menor que el techo de **7 millones**.
 
 El marco nacional separado de 30 M está sustentado por proyecciones DANE y tasas TIC con hipótesis de planeación; no se debe describir como 30 M de compradores de pads. Los estados comprador/nuevo son excluyentes *dentro del mismo producto*, mientras que una persona puede estar en ambas líneas. En el diagrama las áreas de círculos son **ilustrativas, no a escala**.
 
@@ -39,7 +39,7 @@ Solapamiento estimado de productos en cada clúster (asignación *ilustrativa*):
 
 `q(g) = min(Pads(g),Poros(g))`; `O(g) = O_total × q(g)/Σ_h q(h)`.
 
-El redondeo vuelve a conservar `Σ_g O(g) = 250.000`. Por lo tanto:
+El redondeo vuelve a conservar `Σ_g O(g) = 300.000`. Por lo tanto:
 
 `Núnico(g) = Pads(g) + Poros(g) − O(g)`; `Σ_g Núnico(g) = 6.750.000`.
 
@@ -90,17 +90,17 @@ Frecuencia teórica acumulada: `F(t) = Σ_m I(m,t)/Rind(t)` si el denominador es
 ## 6. Curvas por producto dentro del simulador
 
 La base también queda bloqueada en 6.750.000 al simular líneas de producto:
-- 4.250.000 solo Pads normales,
-- 250.000 compartidos,
-- 2.250.000 solo Control Poros.
+- 2.700.000 solo Pads normales,
+- 300.000 compartidos,
+- 3.750.000 solo Control Poros.
 
 El usuario puede variar únicamente presupuesto, CPM y reparto financiero entre ambos productos. Para una línea con población `N_p` e impresiones acumuladas `I_p`, su alcance teórico es:
 
 `R_p = N_p[1−exp(−I_p/N_p)]`.
 
-En cada ola se deduplica la exposición dentro de los 250.000 de base compartida:
+En cada ola se deduplica la exposición dentro de los 300.000 de base compartida:
 
-`Cruce_alcanzado = 250.000 × (R_Pads/4.500.000) × (R_Poros/2.500.000)`.  
+`Cruce_alcanzado = 300.000 × (R_Pads/3.000.000) × (R_Poros/4.050.000)`.  
 `Rúnico = R_Pads + R_Poros − Cruce_alcanzado`.
 
 **No se vuelve a restar un segundo 10% del alcance** de este cálculo. La curva por producto y la curva por plataforma son sensibilidades distintas del mismo universo y **no se suman**.

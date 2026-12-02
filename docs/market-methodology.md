@@ -49,12 +49,12 @@ El modelo usa cuatro bases **estratégicas**, NO tamaños de compradores registr
 
 | Línea | Compradores actuales supuestos | Nuevos supuestos | Total |
 |---|---:|---:|---:|
-| Pads normales | 2.100.000 | 2.400.000 | 4.500.000 |
-| Pads Control Poros | 600.000 | 1.900.000 | 2.500.000 |
+| Pads normales | 2.100.000 | 900.000 | 3.000.000 |
+| Pads Control Poros | 600.000 | 3.450.000 | 4.050.000 |
 
-Overlap de producto: `O = 10% × min(4.500.000,2.500.000) = 250.000`.
+Overlap de producto: `O = 10% × min(3.000.000,4.050.000) = 300.000`.
 
-Únicos: `U = 4.500.000 + 2.500.000 − 250.000 = 6.750.000`.
+Únicos: `U = 3.000.000 + 4.050.000 − 300.000 = 6.750.000`.
 
 **Coeficiente inverso meramente descriptivo:** `U / C = 6,75M / 30M = 22,5%`. Multiplicar 30 M × 22,5% permite reconstruir el escenario, pero **no significa que el DANE estime un 22,5% de consumidores de pads**. Para justificar empíricamente esa proporción harían falta estudios de compra y uso, fuentes de categoría, CRM comparable o paneles con un periodo definido.
 
@@ -90,7 +90,7 @@ Las sensibilidades editoriales del 20%, 35% o 50% siguen siendo escenarios **sin
 
 ## 7. Modelos de alcance y fuentes de validación
 
-Modelo por línea: `R = N × [1−exp(−impresiones/N)]`, con intersección alcanzada deducida una sola vez del público común (hasta 250.000). Modelo por medio en 12 olas con CPM, mix de inversión, curva Poisson, unión bajo independencia y cotas de Fréchet/Boole para deduplicación. Los dos cálculos son **simulaciones distintas sobre la misma población** y no se suman.
+Modelo por línea: `R = N × [1−exp(−impresiones/N)]`, con intersección alcanzada deducida una sola vez del público común (hasta 300.000). Modelo por medio en 12 olas con CPM, mix de inversión, curva Poisson, unión bajo independencia y cotas de Fréchet/Boole para deduplicación. Los dos cálculos son **simulaciones distintas sobre la misma población** y no se suman.
 
 Para calibrar faltan tamaños reales por plataforma, IDs de intereses seleccionables, CPM e impresiones por periodo, alcance observado y, para cruzar medios, una fuente válida de deduplicación. Los coeficientes editoriales de fit/5 solo ordenan la prioridad potencial y **no son penetración ni tamaños medidos de intereses**.
 

@@ -6,24 +6,24 @@
 
 | Línea | Compradores actuales supuestos | Audiencia nueva supuesta | Total |
 |---|---:|---:|---:|
-| Pads normales | 2.100.000 | 2.400.000 | 4.500.000 |
-| Control Poros | 600.000 | 1.900.000 | 2.500.000 |
+| Pads normales | 2.100.000 | 900.000 | 3.000.000 |
+| Control Poros | 600.000 | 3.450.000 | 4.050.000 |
 
-**Overlap por producto:** `min(4.500.000,2.500.000)×10%=250.000`. **Personas únicas de categoría:** `4.500.000+2.500.000−250.000=6.750.000`. Los compradores y nuevos se excluyen dentro de cada línea, pero alguien puede comprar Pads normales y ser nuevo para Control Poros.
+**Overlap por producto:** `min(3.000.000,4.050.000)×10%=300.000`. **Personas únicas de categoría:** `3.000.000+4.050.000−300.000=6.750.000`. Los compradores y nuevos se excluyen dentro de cada línea, pero alguien puede comprar Pads normales y ser nuevo para Control Poros.
 
 El valor 6,75 M es un **supuesto estratégico fijo**, no una penetración DANE ni una cifra de Ads Manager. El **ticket medio de la transacción es 70.000 COP**, igualmente fijo y no asignado automáticamente a cada SKU.
 
 ## Deduplicación de alcance por producto
 
 La base se divide sin doble conteo:
-- 4.250.000 solo Pads normales;
-- 250.000 en ambas líneas;
-- 2.250.000 solo Control Poros.
+- 2.700.000 solo Pads normales;
+- 300.000 en ambas líneas;
+- 3.750.000 solo Control Poros.
 
 La curva de saturación ilustrativa por línea es `R_p=N_p×[1−exp(−I_p/N_p)]`, donde `I_p=Presupuesto_p×1.000/CPM`.
 
 Se modela la intersección **efectivamente expuesta** como:
-`O_reach=250.000×(R_Pads/4.500.000)×(R_Poros/2.500.000)`.
+`O_reach=300.000×(R_Pads/3.000.000)×(R_Poros/4.050.000)`.
 
 Por tanto, `R_único=R_Pads+R_Poros−O_reach`, con `0≤R_único≤6.750.000`. Esta deduplicación no descuenta dos veces el overlap. Se apoya en independencia de exposición condicionada a pertenecer a ambos productos; es una hipótesis, no una medición de IDs.
 

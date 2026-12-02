@@ -55,6 +55,12 @@ export function productAudiencePanel(state, { scope = 'audiences', filter = 'all
         <div class="pa-fixed-summary"><span>Distribución de planeación establecida</span><strong>${fm(m.pore.current)} actuales <span>+</span> ${fm(m.pore.fresh)} nuevos</strong></div>
       </div>
     </div>
+    <div class="pa-flag" style="margin-top:16px"><b>PRIORIDAD DE CRECIMIENTO · CONTROL POROS</b><h3 style="margin:8px 0">Más universo de captación, no más compradores comprobados.</h3>
+      <p><strong>${fm(m.pore.total)} vs. ${fm(m.pads.total)} · +${fp((m.pore.total/m.pads.total-1)*100)}</strong> de universo planificado. Control Poros concentra ${fp(m.pore.fresh/m.pore.total*100)} en prospectos; Pads normales concentra ${fp(m.pads.current/m.pads.total*100)} en compradores actuales supuestos.</p>
+      <div style="display:grid;gap:8px;margin:12px 0"><div><small>Pads normales · ${fm(m.pads.total)}</small><div class="pa-progress"><i style="width:${100*m.pads.total/Math.max(m.pads.total,m.pore.total)}%;background:#3977db"></i></div></div><div><small>Control Poros · ${fm(m.pore.total)}</small><div class="pa-progress"><i style="width:${100*m.pore.total/Math.max(m.pads.total,m.pore.total)}%;background:#8650cb"></i></div></div></div>
+      <p><strong>01 · Recurrencia:</strong> Pads normales prioriza limpieza, aplicación de productos y reposición de un básico de rutina. <strong>02 · Expansión:</strong> Control Poros amplía la prospección a educación sobre skincare, apariencia de poros y textura, rutinas sin maquillaje, cuidado postentrenamiento y descubrimiento de belleza; todos los géneros, 18+, sin inferir condiciones de salud.</p>
+      <p><strong>03 · Matemática:</strong> sobre los ${fm(m.national)} de comunicación se asigna ${fp(m.pads.total/m.national*100)} a Pads normales y ${fp(m.pore.total/m.national*100)} a Control Poros. Se preservan las bases actuales supuestas y el universo único de categoría de ${fm(m.unique)}, descontando ${fm(m.overlap)} compartidos. El reparto es una decisión estratégica, no un dato de penetración DANE ni un alcance de plataformas.</p>
+      <small>Fuente funcional: <a href="https://jgb.com.co/productos/cuidado-piel/pads-faciales/" target="_blank" rel="noopener noreferrer">JGB · Pads faciales</a>; rol de Control Poros: brief de planeación del proyecto. Validar magnitud y señales con ventas/CRM, planificadores y pruebas de alcance incremental.</small></div>
     <div class="pa-overlap-grid">
       <div class="pa-diagram">
         <div class="pa-caption">OVERLAP ENTRE PRODUCTOS · NO DUPLICAMOS PERSONAS</div>
@@ -62,9 +68,9 @@ export function productAudiencePanel(state, { scope = 'audiences', filter = 'all
           <defs><linearGradient id="${id}-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7ab8ff"/><stop offset="1" stop-color="#235df2"/></linearGradient>
           <linearGradient id="${id}-violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c48dfb"/><stop offset="1" stop-color="#7a18df"/></linearGradient>
           <clipPath id="${id}-clip"><circle cx="404" cy="166" r="148"/></clipPath></defs>
-          <circle cx="248" cy="166" r="148" fill="url(#${id}-blue)"/>
+          <circle cx="248" cy="166" r="127" fill="url(#${id}-blue)"/>
           <circle cx="404" cy="166" r="148" fill="url(#${id}-violet)"/>
-          <circle cx="248" cy="166" r="148" fill="#39239e" clip-path="url(#${id}-clip)" stroke="#ece2ff" stroke-width="1.5"/>
+          <circle cx="248" cy="166" r="127" fill="#39239e" clip-path="url(#${id}-clip)" stroke="#ece2ff" stroke-width="1.5"/>
           <g fill="white" text-anchor="middle" font-family="Inter,Arial,sans-serif">
             <text x="176" y="144" font-size="43" font-weight="800">${fm(m.pads.total)}</text>
             <text x="176" y="172" font-size="16" font-weight="650">Pads normales</text>

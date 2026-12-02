@@ -4,10 +4,10 @@ import { MARKET } from './market.js';
 // Pads cotton and Pads Control Poros can share people across products.
 export const PRODUCT_AUDIENCE_DEFAULT = Object.freeze({
   padsCurrent: 2_100_000,
-  padsNew: 2_400_000,
+  padsNew: 900_000,
   poreCurrent: 600_000,
-  poreNew: 1_900_000,
-  overlapRate: 10,
+  poreNew: 3_450_000,
+  overlapRate: 10, // 300k shared; 6.75M unique. Strategic acquisition emphasis, not measured demand.
 });
 export const MAX_PRODUCT_OVERLAP_PERCENT = 10;
 export const MAX_CATEGORY_UNIQUE = 7_000_000; // Strict combined unique ceiling for both product lines.
@@ -19,7 +19,7 @@ export const PREMIUM_CLUSTERS = Object.freeze([
     padsCurrent: ['Agua micelar', 'Double cleansing', 'Ritual de noche'],
     padsNew: ['Beauty essentials', 'GRWM de noche', 'Skincare de autor'],
     poreCurrent: ['Exfoliación cosmética', 'Skin cycling', 'Textura de la piel'],
-    poreNew: ['Skin education', 'AHA y BHA', 'Beauty editorial'],
+    poreNew: ['Skin education', 'AHA y BHA (educación cosmética)', 'Beauty editorial', 'Rutina facial sin maquillaje'],
   },
   {
     id: 'madres', name: 'Self-care sofisticado',
@@ -27,7 +27,7 @@ export const PREMIUM_CLUSTERS = Object.freeze([
     padsCurrent: ['Limpieza delicada', 'Cosmética facial', 'Beauty routine'],
     padsNew: ['Spa en casa', 'Rituales de bienestar', 'Slow beauty'],
     poreCurrent: ['Cuidado de textura', 'Activos cosméticos', 'Rutina consciente'],
-    poreNew: ['Skincare discovery', 'Dermocosmética', 'Educación en belleza'],
+    poreNew: ['Skincare discovery', 'Dermocosmética', 'Educación en belleza', 'Autocuidado facial cotidiano'],
   },
   {
     id: 'deportistas', name: 'Active beauty',
@@ -35,7 +35,7 @@ export const PREMIUM_CLUSTERS = Object.freeze([
     padsCurrent: ['Post-workout skincare', 'Limpieza facial', 'Neceser deportivo'],
     padsNew: ['Wellness lifestyle', 'Clean beauty', 'Skincare post gym'],
     poreCurrent: ['Cuidado de poros', 'Rutina facial', 'Exfoliación suave'],
-    poreNew: ['Skin wellness', 'Textura y cuidado', 'Routine layering'],
+    poreNew: ['Skin wellness', 'Textura y cuidado', 'Routine layering', 'Skincare postentrenamiento'],
   },
   {
     id: 'viajeras', name: 'Beauty on the go',
@@ -43,7 +43,7 @@ export const PREMIUM_CLUSTERS = Object.freeze([
     padsCurrent: ['Travel skincare', 'Agua micelar', 'Beauty bag'],
     padsNew: ['Boutique beauty', 'Travel essentials', 'Ritual de viaje'],
     poreCurrent: ['Skincare minimalista', 'Rutina por pasos', 'Pads de tratamiento'],
-    poreNew: ['K-beauty routines', 'Cosmética de viaje', 'Skin ritual'],
+    poreNew: ['K-beauty routines', 'Cosmética de viaje', 'Skin ritual', 'Rutina facial minimalista'],
   },
   {
     id: 'estudiantes', name: 'Beauty discovery 18+',
@@ -51,7 +51,7 @@ export const PREMIUM_CLUSTERS = Object.freeze([
     padsCurrent: ['Makeup removal', 'Beauty tutorials', 'Pads de algodón'],
     padsNew: ['Makeup artistry', 'GRWM', 'Beauty creators'],
     poreCurrent: ['Ingredientes cosméticos', 'Skincare layering', 'Pads exfoliantes'],
-    poreNew: ['K-beauty', 'Glass skin aesthetic', 'AHA/BHA education'],
+    poreNew: ['K-beauty', 'Glass skin aesthetic', 'AHA/BHA education', 'Rutinas de skincare para principiantes'],
   },
 ]);
 
@@ -110,7 +110,10 @@ export function productAudienceExportRows(input) {
   return [
     ['PADS JGB · planeación de dos productos, sin medición de compradores'],
     ['Cobertura', 'Toda Colombia · 18+ · todos los géneros'],
-    ['Estado', 'Supuestos editables, no tamaños certificados por la plataforma'],
+    ['Estado', 'Supuestos fijos, no tamaños certificados por la plataforma'],
+    ['Sustento estratégico', 'Pads normales: recurrencia y reposición; Control Poros: captación incremental por skincare, educación cosmética, rutinas y bienestar, sin limitar a desmaquillado'],
+    ['Base de asignación', 'Se mantienen compradores actuales supuestos; se redistribuyen prospectos para conservar 6,75 M únicos y el techo de 7 M. No es una estimación estadística de demanda.'],
+    ['Fuente Pads normales', 'https://jgb.com.co/productos/cuidado-piel/pads-faciales/'],
     ['Universo de comunicación nacional', p.national],
     ['Tope estricto combinado de categoría (únicos)', MAX_CATEGORY_UNIQUE],
     ['Pads normales · compradores actuales · supuesto', p.pads.current],

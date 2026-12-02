@@ -59,7 +59,7 @@ export function mathEvidencePanel(state,scenario){
     <div><span>OVERLAP SUPUESTO Y FIJO</span><strong>− ${short(cat.overlap)}</strong><small>10% × min(${short(cat.pads.total)}, ${short(cat.pore.total)})</small></div>
     <div><span>UNIVERSO ÚNICO DE CATEGORÍA</span><strong>${short(cat.unique)}</strong><small>Techo validado: 7 M, no audiencia de plataforma</small></div>
   </div>
-  <div class="math-equation"><span>01 · FÓRMULA DE UNIVERSO</span><code>U = (2,1 + 2,4) + (0,6 + 1,9) − 0,10 × min(4,5; 2,5) = 6,75 M</code><p>Los grupos actuales/nuevos no se cruzan dentro de un producto. La misma persona sí puede pertenecer a ambas líneas.</p></div>
+  <div class="math-equation"><span>01 · FÓRMULA DE UNIVERSO</span><code>U = (2,1 + 0,9) + (0,6 + 3,45) − 0,10 × min(3; 4,05) = 6,75 M</code><p>Los grupos actuales/nuevos no se cruzan dentro de un producto. La misma persona sí puede pertenecer a ambas líneas.</p></div>
   <div class="math-equation"><span>02 · ASIGNACIÓN DE LOS CINCO CLÚSTERES</span><code>N(g,c) = redondeo[N(c) × w(g,c) / Σg w(g,c)]</code>
     <p><b>w(g,c)</b> son ponderaciones editoriales explícitas, no frecuencias observadas de intereses. La suma asignada de cada cohorte es siempre el 100%. Overlap por clúster proporcional a <code>min(Pads_g, Poros_g)</code>. La tabla de perfiles muestra los resultados.</p></div>
   <div class="math-section-head"><div><span class="eyebrow">PLATAFORMAS Y AFINIDAD</span><h3>Intereses: relevancia calculada, tamaño sin inventar.</h3></div></div>

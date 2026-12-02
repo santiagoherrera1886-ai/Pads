@@ -25,9 +25,9 @@ test('five primary beauty clusters partition all four source universes exactly',
 
 test('assigned cluster cohorts adjust to changes without exceeding the combined cap',()=>{
  for(const data of [
-  {...PRODUCT_AUDIENCE_DEFAULT,overlapRate:0},
+  {...PRODUCT_AUDIENCE_DEFAULT,poreNew:3_300_000,overlapRate:0},
   {...PRODUCT_AUDIENCE_DEFAULT,overlapRate:10},
-  {...PRODUCT_AUDIENCE_DEFAULT,padsCurrent:1_500_000,padsNew:2_400_000},
+  {...PRODUCT_AUDIENCE_DEFAULT,padsCurrent:1_500_000,padsNew:900_000},
   {...PRODUCT_AUDIENCE_DEFAULT,poreCurrent:100_000,poreNew:1_000_000},
  ]){
    const p=clusterAudiencePlan(data);
@@ -55,5 +55,5 @@ test('each portrait summary, detail and matrix includes universe and interests',
  const exportRows=clusterExportRows(PRODUCT_AUDIENCE_DEFAULT);
  const last=exportRows.find(row=>row[0]==='Totales asignados');
  assert.equal(last[13],6_750_000);
- assert.equal(last[12],250_000);
+ assert.equal(last[12],300_000);
 });

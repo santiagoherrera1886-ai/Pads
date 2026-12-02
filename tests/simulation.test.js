@@ -17,9 +17,9 @@ test('old 30M and custom browser snapshots migrate to fixed 6.75M without losing
  const legacy={cleansingOnly:1500000,shared:600000,poreCareOnly:900000,budget:250e6,cpm:9500,cleansingShare:45};
  for(const saved of [legacy,{...legacy,shared:30e6},{...legacy,shared:700000}]){
   const restored=restoreScenario(saved,null);
-  assert.equal(restored.shared,250000);
-  assert.equal(restored.cleansingOnly,4250000);
-  assert.equal(restored.poreCareOnly,2250000);
+  assert.equal(restored.shared,300000);
+  assert.equal(restored.cleansingOnly,4300000);
+  assert.equal(restored.poreCareOnly,2300000);
   assert.equal(restored.budget,250e6);
   assert.equal(restored.cpm,9500);
   assert.equal(restored.cleansingShare,45);
@@ -29,11 +29,11 @@ test('old 30M and custom browser snapshots migrate to fixed 6.75M without losing
 });
 test('fixed product reach is mathematically coherent, bounded and responds to investment',()=>{
  const base=simulate(EXAMPLE);
- assert.equal(base.population.cleansing,4500000);
- assert.equal(base.population.poreCare,2500000);
- assert.equal(base.population.shared,250000);
+ assert.equal(base.population.cleansing,3000000);
+ assert.equal(base.population.poreCare,4050000);
+ assert.equal(base.population.shared,300000);
  assert.equal(base.population.unique,6750000);
- assert.ok(base.final.overlap<=250000);
+ assert.ok(base.final.overlap<=300000);
  assert.ok(Math.abs(base.final.cleanReach+base.final.poreReach-base.final.overlap-base.final.unique)<1e-6);
  assert.ok(simulate({...EXAMPLE,budget:200e6}).final.unique>base.final.unique);
  for(const mix of [0,20,40,60,80,100]){

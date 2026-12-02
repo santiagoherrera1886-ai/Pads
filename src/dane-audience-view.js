@@ -69,7 +69,7 @@ export function daneMathPanel(state,scenario={}) {
    <div class="dane-pair"><span>Digital → comunicación de planeación</span><b>${pc(m.planningFraction)}</b></div>
   </div>
   <div class="dane-info-card"><span class="eyebrow">04 · AUDIENCIA DE CATEGORÍA</span><h3>Dos productos, sin doble conteo</h3>
-   <div class="dane-inline-eq"><code>4,5 M + 2,5 M − 0,25 M = 6,75 M</code></div>
+   <div class="dane-inline-eq"><code>3 M + 4,05 M − 0,3 M = 6,75 M</code></div>
    <p>10% fijo de overlap sobre la línea menor. <b>Esto no lo entrega el DANE</b>: es una distribución estratégica que debe validarse con estudios y datos propios.</p>
    <div class="dane-pair"><span>PADS únicos / adultos proyectados</span><b>${pc(m.categoryOfAdults)}</b></div>
    <div class="dane-pair"><span>PADS únicos / digital calculado</span><b>${pc(m.categoryOfDigital)}</b></div>

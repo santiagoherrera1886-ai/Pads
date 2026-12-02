@@ -7,8 +7,8 @@ import { mathEvidencePanel, mathProfileExplanation } from '../src/math-view.js';
 const fixed=PRODUCT_AUDIENCE_DEFAULT;
 test('fixed product universe and cluster sums reconcile exactly',()=>{
  const m=categoryMath(fixed);
- assert.equal(m.unique,6750000);assert.equal(m.overlap,250000);
- assert.equal(m.pads.total,4500000);assert.equal(m.pore.total,2500000);
+ assert.equal(m.unique,6750000);assert.equal(m.overlap,300000);
+ assert.equal(m.pads.total,3000000);assert.equal(m.pore.total,4050000);
  assert.equal(m.clusters.reduce((a,g)=>a+g.unique,0),m.unique);
  for(const k of ['padsCurrent','padsNew','poreCurrent','poreNew'])assert.equal(m.cohortSums[k],fixed[k]);
 });
