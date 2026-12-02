@@ -18,8 +18,8 @@ test('old 30M and custom browser snapshots migrate to fixed 6.75M without losing
  for(const saved of [legacy,{...legacy,shared:30e6},{...legacy,shared:700000}]){
   const restored=restoreScenario(saved,null);
   assert.equal(restored.shared,300000);
-  assert.equal(restored.cleansingOnly,4300000);
-  assert.equal(restored.poreCareOnly,2300000);
+  assert.equal(restored.cleansingOnly,2700000);
+  assert.equal(restored.poreCareOnly,3750000);
   assert.equal(restored.budget,250e6);
   assert.equal(restored.cpm,9500);
   assert.equal(restored.cleansingShare,45);
